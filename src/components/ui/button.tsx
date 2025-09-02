@@ -57,8 +57,8 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         >
           <span
             className={cn(
-              "inline-flex items-center justify-center text-white text-base font-semibold py-2 px-6 rounded-[10px]",
-              "bg-gradient-to-b from-black/80 to-slate-900/80",
+              "inline-flex items-center justify-center text-white text-base font-semibold py-2 px-6 rounded-[10px] bg-transparent",
+              // "bg-gradient-to-b from-black/80 to-slate-900/80",
               // allow callers to tweak spacing/color via className if needed
               className
             )}

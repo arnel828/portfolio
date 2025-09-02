@@ -115,12 +115,14 @@ export default {
 					}
 				}
 					,'star-movement-bottom': {
-						'0%': { transform: 'translate(0%, 0%)', opacity: '1' },
-						'100%': { transform: 'translate(-100%, 0%)', opacity: '0' }
+						'0%': { transform: 'translateX(-100%)', opacity: '0' },
+						'50%': { transform: 'translateX(0%)', opacity: '1' },
+						'100%': { transform: 'translateX(100%)', opacity: '0' }
 					},
 					'star-movement-top': {
-						'0%': { transform: 'translate(0%, 0%)', opacity: '1' },
-						'100%': { transform: 'translate(100%, 0%)', opacity: '0' }
+						'0%': { transform: 'translateX(100%)', opacity: '0' },
+						'50%': { transform: 'translateX(0%)', opacity: '1' },
+						'100%': { transform: 'translateX(-100%)', opacity: '0' }
 					}
 			},
 			animation: {

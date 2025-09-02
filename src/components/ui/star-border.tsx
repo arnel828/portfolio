@@ -22,29 +22,29 @@ const StarBorder = React.forwardRef<HTMLElement, StarBorderProps<ElementType> & 
       >
         <div
           className={cn(
-            "absolute w-[300%] h-[50%] bottom-[-11px] right-[-250%] rounded-full animate-star-movement-bottom z-0",
-            "opacity-20 dark:opacity-70"
+            "absolute w-[50px] h-[2px] bottom-0 left-1/2 -translate-x-1/2 rounded-full animate-star-movement-bottom z-0",
+            "opacity-0 dark:opacity-70"
           )}
           style={{
-            background: `radial-gradient(circle, ${defaultColor}, transparent 10%)`,
+            background: `radial-gradient(circle, ${defaultColor}, transparent 70%)`,
             animationDuration: speed,
           }}
         />
 
         <div
           className={cn(
-            "absolute w-[300%] h-[50%] top-[-10px] left-[-250%] rounded-full animate-star-movement-top z-0",
-            "opacity-20 dark:opacity-70"
+            "absolute w-[50px] h-[2px] top-0 left-1/2 -translate-x-1/2 rounded-full animate-star-movement-top z-0",
+            "opacity-0 dark:opacity-70"
           )}
           style={{
-            background: `radial-gradient(circle, ${defaultColor}, transparent 10%)`,
+            background: `radial-gradient(circle, ${defaultColor}, transparent 70%)`,
             animationDuration: speed,
           }}
         />
 
         <div
           className={cn(
-            "relative z-10 text-foreground text-center text-base py-3 px-6 rounded-full bg-transparent",
+            "relative z-10 text-foreground text-center text-base rounded-[20px] bg-transparent",
             // keep visual layering but allow inner button surface to provide background
             // exact thin border and dark fallback
             "border-[1px] border-[hsl(0_0%_91.34%)] dark:border-[rgba(255,255,255,0.06)]"

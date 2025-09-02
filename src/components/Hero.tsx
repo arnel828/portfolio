@@ -61,12 +61,12 @@ const Hero = () => {
 
         {/* CTA Button */}
         <Button
-          size="lg"
+          size="sm"
           effect="star"
-          className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-lg font-semibold glow-effect smooth-transition group mb-12"
+          className="hover:bg-primary/90 text-primary-foreground  text-lg font-semibold glow-effect smooth-transition group text-white"
+          style={ { marginBottom: '40px' } }
         >
           View My Work
-          <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 smooth-transition" />
         </Button>
 
         {/* Social Media Icons */}
