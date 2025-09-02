@@ -114,6 +114,14 @@ export default {
 						boxShadow: '0 0 80px hsl(217 91% 60% / 0.5)' 
 					}
 				}
+					,'star-movement-bottom': {
+						'0%': { transform: 'translate(0%, 0%)', opacity: '1' },
+						'100%': { transform: 'translate(-100%, 0%)', opacity: '0' }
+					},
+					'star-movement-top': {
+						'0%': { transform: 'translate(0%, 0%)', opacity: '1' },
+						'100%': { transform: 'translate(100%, 0%)', opacity: '0' }
+					}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
@@ -122,6 +130,8 @@ export default {
 				'slide-in-right': 'slide-in-right 30s linear infinite',
 				'float': 'float 3s ease-in-out infinite',
 				'pulse-glow': 'pulse-glow 2s ease-in-out infinite'
+				,'star-movement-bottom': 'star-movement-bottom linear infinite alternate',
+				'star-movement-top': 'star-movement-top linear infinite alternate'
 			}
 		}
 	},
