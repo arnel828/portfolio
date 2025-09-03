@@ -13,49 +13,39 @@ import {
 const Services = () => {
   const services = [
     {
-      icon: DollarSign,
-      title: "Cost Management",
-      description: "Automate financial workflows and expense tracking"
+      icon: '/img/WordPress Design & Development.png',
+      title: "WordPress Design & Development",
+      description: "Custom themes, plugins, builder-based design (Elementor, Divi, Oxygen), and full WordPress site builds."
     },
     {
-      icon: Bell,
-      title: "Payment Reminder",
-      description: "Automated payment notifications and follow-ups"
+      icon: '/img/Custom Web Development.png',
+      title: "Custom Web Development (PHP / Laravel / CodeIgniter)",
+      description: "Building secure, scalable, and fast web applications tailored to client needs."
     },
     {
-      icon: Users,
-      title: "Employee Tracking",
-      description: "Smart workforce management and productivity monitoring"
+      icon: '/img/AI-Powered Applications.png',
+      title: "AI-Powered Applications",
+      description: "Integrating AI into websites and apps using modern tools (React, Node, Supabase, Vite, etc.)."
     },
     {
-      icon: Share2,
-      title: "Social Media Post",
-      description: "Automated content scheduling and social media management"
+      icon: '/img/Front-End Development.png',
+      title: "Front-End Development",
+      description: "Clean, responsive designs with HTML, CSS, Tailwind, Bootstrap, and JavaScript"
     },
     {
-      icon: Repeat,
-      title: "Automate Repetitive Tasks",
-      description: "Streamline internal operations by automating manual workflows"
+      icon: '/img/API Integration & Automation.png',
+      title: "API Integration & Automation",
+      description: "Connecting third-party apps, payment gateways, CRMs, and automations to streamline workflows."
     },
     {
-      icon: Workflow,
-      title: "Automated Workflows",
-      description: "Build intelligent workflows that automate multi-step processes across tools and platforms"
+      icon: '/img/Server & Domain Management.png',
+      title: "Server & Domain Management",
+      description: "Hosting setup, migration, domain configuration, SSL, DNS, and troubleshooting."
     },
     {
-      icon: Search,
-      title: "Research",
-      description: "AI-powered research capabilities for Software & App Industry, UX & UI Design Industry"
-    },
-    {
-      icon: Brain,
-      title: "Real-Time Intelligence",
-      description: "Make smarter decisions with live data insights and real-time analytics"
-    },
-    {
-      icon: Code2,
-      title: "Custom AI Agent Development",
-      description: "Develop custom AI agents that integrate seamlessly with your tools"
+      icon: '/img/Site Maintenance & Support.png',
+      title: "Site Maintenance & Support",
+      description: "Regular updates, backups, bug fixing, and long-term technical support."
     }
   ];
 
@@ -68,10 +58,10 @@ const Services = () => {
             SERVICES
           </h3>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            Smarter Services, Built with AI
+            Web Development Meets Innovation
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Everything you need to automate operations, boost productivity
+            I offer a wide range of web development services designed to meet your unique business needs—from custom websites and applications to AI-powered solutions that keep you ahead.
           </p>
         </div>
 
@@ -87,7 +77,8 @@ const Services = () => {
               >
                 <div className="flex items-start space-x-4">
                   <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center group-hover:bg-primary/30 smooth-transition">
-                    <Icon className="w-6 h-6 text-primary" />
+                    {/* <Icon className="w-6 h-6 text-primary" /> */}
+                    <img src={Icon} alt={service.title} />
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary smooth-transition">

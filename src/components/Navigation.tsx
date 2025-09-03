@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navItems = ["About", "Services", "Process", "Pricing", "Blog", "Contact"];
+  const navItems = ["About", "Services", "Projects", "Process", "Pricing", "Blog", "Contact"];
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-lg border-b border-border">
