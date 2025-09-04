@@ -95,13 +95,13 @@ const Services = () => {
         </div>
 
         {/* Bottom Description */}
-        <div className="text-center mt-16 max-w-3xl mx-auto">
+        {/* <div className="text-center mt-16 max-w-3xl mx-auto">
           <p className="text-lg text-muted-foreground">
             We help you streamline internal operations by automating manual workflows. 
             Boost efficiency across teams with smart automation and develop custom AI agents 
             that integrate seamlessly with your tools.
           </p>
-        </div>
+        </div> */}
       </div>
     </section>
   );

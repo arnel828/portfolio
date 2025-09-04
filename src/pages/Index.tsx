@@ -24,9 +24,9 @@ const Index = () => {
       <Services />
       <Projects />
       <Tech />
+      <Process />
       <Benefits />
       <Features />
-      <Process />
       <SuccessStories />
       <Testimonials />
       <Pricing />
