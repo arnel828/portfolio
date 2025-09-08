@@ -2,6 +2,25 @@
 
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ProjectDetailModal } from "@/components/ui/ProjectDetailModal";
+
+const techIconMap: { [key: string]: string } = {
+  "React": "/img/tools/react.png",
+  "Tailwind CSS": "/img/tools/tailwindcss.png",
+  "TypeScript": "/img/tools/js.png", // Using js.png for TypeScript as a placeholder
+  "Python": "/img/tools/python.png", // Assuming a python.png exists or will be added
+  "OpenCV": "/img/tools/opencv.png", // Assuming an opencv.png exists or will be added
+  "TensorFlow": "/img/tools/tensorflow.png", // Assuming a tensorflow.png exists or will be added
+  "Scikit-learn": "/img/tools/scikit-learn.png", // Assuming a scikit-learn.png exists or will be added
+  "AWS Sagemaker": "/img/tools/aws.png", // Using aws.png for AWS Sagemaker as a placeholder
+  "R": "/img/tools/r.png", // Assuming an r.png exists or will be added
+  "SQL": "/img/tools/mysql.png", // Using mysql.png for SQL as a placeholder
+  "Tableau": "/img/tools/tableau.png", // Assuming a tableau.png exists or will be added
+  "PyTorch": "/img/tools/pytorch.png", // Assuming a pytorch.png exists or will be added
+  "Google Cloud AI": "/img/tools/google-cloud.png", // Assuming a google-cloud.png exists or will be added
+  "Wordpress Plugin": "/img/tools/wordpress-plugin.png", 
+  "Wordpress": "/img/tools/wordpress-logo.png", 
+}
 
 import { Button } from "@/components/ui/button";
 import {
@@ -17,6 +36,7 @@ interface GalleryItem {
   summary: string;
   url: string;
   image: string;
+  techStack?: string[]; // Added techStack property
 }
 
 interface Gallery6Props {
@@ -36,6 +56,7 @@ const Gallery6 = ({
         "Create stunning user interfaces with our comprehensive design system.",
       url: "#",
       image: "https://images.unsplash.com/photo-1682686448400-c2971d63f819?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      techStack: ["React", "Tailwind CSS", "TypeScript"],
     },
     {
       id: "item-2",
@@ -44,6 +65,7 @@ const Gallery6 = ({
         "Powerful image recognition and processing capabilities that allow AI systems to analyze, understand, and interpret visual information from the world.",
       url: "#",
       image: "https://images.unsplash.com/photo-1682686448400-c2971d63f819?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      techStack: ["Python", "OpenCV", "TensorFlow"],
     },
     {
       id: "item-3",
@@ -52,6 +74,7 @@ const Gallery6 = ({
         "Self-improving algorithms that learn from data patterns to automate complex tasks and make intelligent decisions with minimal human intervention.",
       url: "#",
       image: "https://images.unsplash.com/photo-1682686448400-c2971d63f819?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      techStack: ["Python", "Scikit-learn", "AWS Sagemaker"],
     },
     {
       id: "item-4",
@@ -60,6 +83,7 @@ const Gallery6 = ({
         "Advanced forecasting capabilities that analyze historical data to predict future trends and outcomes, helping businesses make data-driven decisions.",
       url: "#",
       image: "https://images.unsplash.com/photo-1682686448400-c2971d63f819?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      techStack: ["R", "SQL", "Tableau"],
     },
     {
       id: "item-5",
@@ -68,12 +92,26 @@ const Gallery6 = ({
         "Sophisticated AI models inspired by human brain structure, capable of solving complex problems through deep learning and pattern recognition.",
       url: "#",
       image: "https://images.unsplash.com/photo-1682686448400-c2971d63f819?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+      techStack: ["Python", "PyTorch", "Google Cloud AI"],
     },
   ],
 }: Gallery6Props) => {
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
+
+  const openModal = (item: GalleryItem) => {
+    setSelectedItem(item);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedItem(null);
+  };
+
   useEffect(() => {
     if (!carouselApi) {
       return;
@@ -146,8 +184,8 @@ const Gallery6 = ({
             {items.map((item) => (
               <CarouselItem key={item.id} className="pl-4 md:max-w-[452px]">
                 <a
-                  href={item.url}
-                  className="group flex flex-col justify-between"
+                  onClick={() => openModal(item)}
+                  className="group flex flex-col justify-between cursor-pointer"
                 >
                   <div>
                     <div className="flex aspect-[3/2] overflow-clip rounded-xl">
@@ -156,7 +194,7 @@ const Gallery6 = ({
                           <img
                             src={item.image}
                             alt={item.title}
-                            className="h-full w-full object-cover object-center"
+                            className="h-full w-full object-cover object-cente"
                           />
                         </div>
                       </div>
@@ -168,16 +206,42 @@ const Gallery6 = ({
                   <div className="mb-8 line-clamp-2 text-sm text-muted-foreground md:mb-12 md:text-base lg:mb-9">
                     {item.summary}
                   </div>
-                  <div className="flex items-center text-sm">
-                    Read more{" "}
+                  {item.techStack && item.techStack.length > 0 && (
+                    <div className="mb-6">
+                      <div className="flex flex-wrap gap-3">
+                        {item.techStack.map((tech, index) => {
+                          const iconSrc = techIconMap[tech];
+                          return iconSrc ? (
+                            <img
+                              key={index}
+                              src={iconSrc}
+                              alt={tech}
+                              className="h-8 w-8 object-contain rounded-full bg-white"
+                              title={tech}
+                            />
+                          ) : (
+                            <span
+                              key={index}
+                              className="inline-flex items-center rounded-full bg-muted px-3 py-1 text-sm font-medium text-muted-foreground"
+                            >
+                              {tech}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                  {/* <div className="flex items-center text-sm">
+                    View Project{" "}
                     <ArrowRight className="ml-2 size-5 transition-transform group-hover:translate-x-1" />
-                  </div>
+                  </div> */}
                 </a>
               </CarouselItem>
             ))}
           </CarouselContent>
         </Carousel>
       </div>
+      <ProjectDetailModal isOpen={isModalOpen} onClose={closeModal} item={selectedItem} />
     </section>
   );
 };

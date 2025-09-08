@@ -6,43 +6,44 @@ const demoData = {
   items: [
     {
       id: "item-1",
-      title: "Build Modern UIs",
+      title: "Heloc Mortgage Calculator",
       summary:
-        "Create stunning user interfaces with our comprehensive design system.",
+        "Compare your mortgage to a 1st Lien HELOC — see payoff time, interest costs, and potential savings.",
       url: "#",
-      image: "https://www.shadcnblocks.com/images/block/placeholder-dark-1.svg",
+      image: "img/projects/flh.png",
+      // techStack: ["Wordpress Plugin", "Wordpress", "TypeScript"],
     },
     {
       id: "item-2",
-      title: "Design System Components",
+      title: "Inventrix - Inventory System",
       summary:
-        "Explore our library of customizable components built with shadcn/ui and Tailwind CSS.",
+        "It helps organizations track inventory items, movements, suppliers, employees, and discrepancies between different records (like GSO vs. Accounting). It’s designed to ensure accountability and transparency in asset and inventory management.",
       url: "#",
-      image: "https://www.shadcnblocks.com/images/block/placeholder-dark-1.svg",
+      image: "img/projects/inventrix.jpg",
     },
     {
       id: "item-3",
-      title: "Responsive Layouts",
+      title: "AidLokal - local government assistance ",
       summary:
-        "Build websites that look great on any device with our responsive design patterns.",
+        "It centralizes and organizes different types of assistance programs offered by the local government (financial, livelihood, social services, etc.), making it easier to track, manage, and report them.",
       url: "#",
-      image: "https://www.shadcnblocks.com/images/block/placeholder-dark-1.svg",
+      image: "img/projects/aidlokal.jpg",
     },
     {
       id: "item-4",
-      title: "Developer Experience",
+      title: "The Medical City Online",
       summary:
-        "Streamline your workflow with our developer-friendly tools and documentation.",
+        "Friendly and accessible hospital portal for appointments, services, and care.",
       url: "#",
-      image: "https://www.shadcnblocks.com/images/block/placeholder-dark-1.svg",
+      image: "img/projects/medicalcity.png",
     },
     {
       id: "item-5",
-      title: "Performance First",
+      title: "Isuzu Philippines",
       summary:
-        "Create fast, optimized websites using our performance-focused components.",
+        "Sleek and user-friendly portal featuring models, dealers, and service info.",
       url: "#",
-      image: "https://www.shadcnblocks.com/images/block/placeholder-dark-1.svg",
+      image: "img/projects/isuzu.jpg",
     },
   ],
 };
