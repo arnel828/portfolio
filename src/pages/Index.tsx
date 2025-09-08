@@ -27,12 +27,12 @@ const Index = () => {
       <Process />
       <Benefits />
       <Features />
-      <SuccessStories />
-      <Testimonials />
-      <Pricing />
-      <FAQ />
-      <Comparison />
-      <Team />
+      {/* <SuccessStories /> */}
+      {/* <Testimonials /> */}
+      {/* <Pricing /> */}
+      {/* <FAQ /> */}
+      {/* <Comparison /> */}
+      {/* <Team /> */}
       <Footer />
     </div>
   );

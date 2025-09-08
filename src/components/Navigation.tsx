@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const navItems = ["About", "Services", "Projects", "Technology", "Process", "Pricing", "Blog", "Contact"];
+  const navItems = ["About", "Services", "Projects", "Technology", "Process", "Contact"];
 
   return (
     <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-lg border-b border-border">
@@ -113,13 +113,13 @@ const Navigation = () => {
           </div>
 
           {/* CTA Button - Desktop */}
-          <div className="hidden md:block">
+          {/* <div className="hidden md:block">
             <a
               href="#get-template" 
               className="text-muted-foreground hover:text-foreground smooth-transition text-sm font-medium">
               Get Template
             </a>
-          </div>
+          </div> */}
 
           {/* Mobile menu button */}
           <div className="md:hidden">
@@ -135,7 +135,7 @@ const Navigation = () => {
         </div>
 
         {/* Mobile Navigation */}
-        {isMenuOpen && (
+        {/* {isMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 card-gradient rounded-lg mt-2">
               {navItems.map((item) => (
@@ -155,7 +155,7 @@ const Navigation = () => {
               </div>
             </div>
           </div>
-        )}
+        )} */}
       </div>
     </nav>
   );
