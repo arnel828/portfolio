@@ -22,41 +22,68 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
   const formRef = useRef<HTMLFormElement>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setSuccess(false)
+  e.preventDefault()
+  setLoading(true)
+  setSuccess(false)
 
-    const serviceID = "service_11fn9lo" // Replace with your EmailJS service ID
-    const templateID = "template_mco3hhi" // Replace with your EmailJS template ID
-    const publicKey = "0rPafAJ19sEYerRfS" // Replace with your EmailJS public key
+  const serviceID = "service_11fn9lo" // Replace with your EmailJS service ID
+  const ownerTemplateID = "template_jptyg4q" // Template for owner notification
+  const userReplyTemplateID = "template_mco3hhi" // Template for auto-reply to user
+  const publicKey = "0rPafAJ19sEYerRfS" // Replace with your EmailJS public key
 
-    if (formRef.current) {
-      try {
-        await emailjs.sendForm(serviceID, templateID, formRef.current, publicKey)
-        setSuccess(true)
-        toast({
-          title: "Thanks for reaching out!",
-          description: "I’ll get back to you soon.",
-        })
-        setTimeout(() => {
-          setSuccess(false)
-          onClose()
-          setName("")
-          setEmail("")
-          setProject("")
-        }, 2000)
-      } catch (error) {
-        console.error("EmailJS failed to send email:", error)
-        toast({
-          title: "Uh oh! Something went wrong.",
-          description: "There was a problem sending your message.",
-          variant: "destructive",
-        })
-      } finally {
-        setLoading(false)
-      }
+  if (formRef.current) {
+    try {
+      // 1. Send email to owner (your inbox)
+      await emailjs.send(
+        serviceID,
+        ownerTemplateID,
+        {
+          user_name: name,
+          user_email: email,
+          project_idea: project,
+        },
+        publicKey
+      )
+
+      // 2. Send auto-reply to the user (use same variables your template expects)
+      await emailjs.send(
+        serviceID,
+        userReplyTemplateID,
+        {
+          user_name: name,
+          user_email: email,
+          project_idea: project,
+          to_email: email, // must match your template variable
+        },
+        publicKey
+      )
+
+      setSuccess(true)
+      toast({
+        title: "Message Sent!",
+        description: "Thanks for reaching out! We'll get back to you soon.",
+      })
+
+      setTimeout(() => {
+        setSuccess(false)
+        onClose()
+        setName("")
+        setEmail("")
+        setProject("")
+      }, 2000)
+    } catch (error) {
+      console.error("EmailJS failed to send email:", error)
+      toast({
+        title: "Uh oh! Something went wrong.",
+        description: "There was a problem sending your message. Please try again.",
+        variant: "destructive",
+      })
+    } finally {
+      setLoading(false)
     }
   }
+}
+
 
   return (
     <AnimatePresence>
